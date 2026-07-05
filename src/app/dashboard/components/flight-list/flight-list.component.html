@@ -1,0 +1,39 @@
+<div class="flight-list" *ngIf="rows$ | async as rows">
+  <div class="flight-list__header">
+    <h2>Flights</h2>
+    <span class="flight-list__count">{{ rows.flights.length }} shown</span>
+  </div>
+
+  <ul class="flight-list__items" role="listbox" aria-label="Flight list">
+    <li
+      *ngFor="let flight of rows.flights; trackBy: trackById"
+      role="option"
+      [attr.aria-selected]="flight.id === rows.selectedId"
+      class="flight-row"
+      [class.flight-row--selected]="flight.id === rows.selectedId"
+      tabindex="0"
+      (click)="select(flight)"
+      (keydown.enter)="select(flight)"
+      (keydown.space)="select(flight)"
+    >
+      <div class="flight-row__top">
+        <span class="flight-row__number">{{ flight.flightNumber }}</span>
+        <span class="status-chip" [ngClass]="statusMeta(flight.status).className" [class.status-chip--active]="flight.status === 'Active'">
+          <span class="status-chip__dot"></span>{{ statusMeta(flight.status).label }}
+        </span>
+      </div>
+      <div class="flight-row__route">
+        <span class="flight-row__code">{{ flight.origin.code }}</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 12h16m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="flight-row__code">{{ flight.destination.code }}</span>
+        <span class="flight-row__callsign">{{ flight.callsign }}</span>
+      </div>
+    </li>
+
+    <li class="flight-row__empty" *ngIf="!rows.flights.length">
+      No flights match the current filters.
+    </li>
+  </ul>
+</div>

@@ -1,0 +1,25 @@
+<section class="kpis" aria-label="Operations summary" *ngIf="kpis$ | async as kpis">
+  <article class="kpi kpi--total">
+    <span class="kpi__label">Total Flights</span>
+    <span class="kpi__value">{{ kpis.total }}</span>
+    <span class="kpi__sub">tracked today</span>
+  </article>
+
+  <article class="kpi kpi--active">
+    <span class="kpi__label">Active Flights</span>
+    <span class="kpi__value">{{ kpis.active }}</span>
+    <span class="kpi__sub">currently airborne</span>
+  </article>
+
+  <article class="kpi kpi--delayed">
+    <span class="kpi__label">Delayed Flights</span>
+    <span class="kpi__value">{{ kpis.delayed }}</span>
+    <span class="kpi__sub">awaiting departure</span>
+  </article>
+
+  <article class="kpi kpi--arrived">
+    <span class="kpi__label">Arrived Flights</span>
+    <span class="kpi__value">{{ kpis.arrived }}</span>
+    <span class="kpi__sub">completed today</span>
+  </article>
+</section>

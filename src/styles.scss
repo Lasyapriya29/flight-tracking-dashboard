@@ -1,0 +1,276 @@
+/* ==========================================================================
+   AeroOps design tokens
+   Theme: night-operations radar room -- deep navy base, instrument-panel
+   surfaces, cyan "radar" accent for live data, amber/coral for alerts.
+   ========================================================================== */
+@import "~leaflet/dist/leaflet.css";
+@import "~leaflet.markercluster/dist/MarkerCluster.css";
+@import "~leaflet.markercluster/dist/MarkerCluster.Default.css";
+
+:root {
+  /* Palette */
+  --color-bg: #0a0f1c;
+  --color-bg-elevated: #0d1526;
+  --color-panel: #121a2b;
+  --color-panel-alt: #16203570;
+  --color-panel-hover: #1a2540;
+  --color-border: #223154;
+  --color-border-soft: #1a2843;
+
+  --color-text-primary: #e7edf7;
+  --color-text-secondary: #93a4c3;
+  --color-text-muted: #5f7096;
+
+  --color-accent: #2dd9c8;        /* radar cyan -- active / primary */
+  --color-accent-dim: #1a4d4a;
+  --color-accent-glow: rgba(45, 217, 200, 0.35);
+
+  --color-amber: #f5a623;         /* delayed / caution */
+  --color-amber-dim: #4a3712;
+
+  --color-mint: #34d399;          /* arrived / success */
+  --color-mint-dim: #12402f;
+
+  --color-coral: #ff5c7a;         /* cancelled / critical */
+  --color-coral-dim: #4a1a26;
+
+  --color-slate: #7c8db0;         /* scheduled / neutral */
+  --color-slate-dim: #232f47;
+
+  /* Typography */
+  --font-display: 'Rajdhani', 'Segoe UI', sans-serif;
+  --font-body: 'Inter', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Consolas', monospace;
+
+  /* Layout */
+  --topbar-height: 64px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-panel: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+* , *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+
+p { margin: 0; }
+
+button {
+  font-family: inherit;
+}
+
+/* Visible keyboard focus everywhere, per accessibility requirement */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Scrollbars matched to the instrument-panel theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+/* Shared status color utility classes, consumed via statusMeta() */
+.status-scheduled { --status-color: var(--color-slate); --status-dim: var(--color-slate-dim); }
+.status-active     { --status-color: var(--color-accent); --status-dim: var(--color-accent-dim); }
+.status-delayed    { --status-color: var(--color-amber); --status-dim: var(--color-amber-dim); }
+.status-arrived    { --status-color: var(--color-mint); --status-dim: var(--color-mint-dim); }
+.status-cancelled  { --status-color: var(--color-coral); --status-dim: var(--color-coral-dim); }
+
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px 3px 8px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--status-color);
+  background: var(--status-dim);
+  border: 1px solid color-mix(in srgb, var(--status-color) 40%, transparent);
+  white-space: nowrap;
+}
+
+.status-chip__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--status-color);
+  box-shadow: 0 0 6px 1px var(--status-color);
+}
+
+.status-chip--active .status-chip__dot {
+  animation: pulse-dot 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(1.4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Leaflet marker/tooltip overrides to match the dark theme */
+.leaflet-container {
+  background: #0b1220;
+  font-family: var(--font-body);
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--color-panel);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-panel);
+}
+
+.leaflet-popup-content {
+  margin: 12px 14px;
+  font-size: 13px;
+}
+
+.leaflet-control-zoom a {
+  background: var(--color-panel) !important;
+  color: var(--color-text-primary) !important;
+  border-color: var(--color-border) !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(10, 15, 28, 0.7) !important;
+  color: var(--color-text-muted) !important;
+}
+.leaflet-control-attribution a { color: var(--color-text-secondary) !important; }
+
+/* Plane markers (built as raw HTML via L.divIcon, so styled globally) */
+.plane-icon-wrapper {
+  background: transparent;
+  border: none;
+}
+
+.plane-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.6));
+  transition: transform 0.15s ease;
+}
+
+.plane-icon--selected {
+  filter: drop-shadow(0 0 6px var(--plane-color));
+}
+
+.plane-icon--selected svg {
+  animation: plane-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes plane-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+/* Cluster bubble */
+.cluster-icon-wrapper {
+  background: transparent;
+  border: none;
+}
+
+.cluster-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--color-accent-dim);
+  border: 2px solid var(--color-accent);
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 12px;
+  box-shadow: 0 0 12px var(--color-accent-glow);
+}
+
+/* Flight popup content */
+.flight-popup .leaflet-popup-content { margin: 10px 12px; }
+
+.flight-popup__title {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--color-text-primary);
+  margin-bottom: 6px;
+}
+
+.flight-popup__title span {
+  font-weight: 400;
+  color: var(--color-text-muted);
+  margin-left: 6px;
+  font-size: 11px;
+}
+
+.flight-popup__row {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  margin-bottom: 2px;
+}
+
+.flight-popup__status {
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+}

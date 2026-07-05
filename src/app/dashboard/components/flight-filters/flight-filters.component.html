@@ -1,0 +1,41 @@
+<form class="filters" [formGroup]="form" aria-label="Flight search and filters">
+  <label class="filters__search">
+    <span class="visually-hidden">Search by callsign or flight number</span>
+    <svg class="filters__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" />
+      <line x1="21" y1="21" x2="16.65" y2="16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+    </svg>
+    <input
+      type="text"
+      formControlName="search"
+      placeholder="Search callsign or flight no. (e.g. UAL123)"
+      autocomplete="off"
+    />
+  </label>
+
+  <label class="filters__field">
+    <span>Status</span>
+    <select formControlName="status">
+      <option value="All">All statuses</option>
+      <option *ngFor="let s of statuses" [value]="s">{{ s }}</option>
+    </select>
+  </label>
+
+  <label class="filters__field">
+    <span>Origin</span>
+    <select formControlName="origin">
+      <option value="All">All origins</option>
+      <option *ngFor="let a of airports" [value]="a.code">{{ a.code }} &ndash; {{ a.city }}</option>
+    </select>
+  </label>
+
+  <label class="filters__field">
+    <span>Destination</span>
+    <select formControlName="destination">
+      <option value="All">All destinations</option>
+      <option *ngFor="let a of airports" [value]="a.code">{{ a.code }} &ndash; {{ a.city }}</option>
+    </select>
+  </label>
+
+  <button type="button" class="filters__clear" (click)="clear()">Clear</button>
+</form>

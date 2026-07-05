@@ -1,0 +1,18 @@
+<div class="map-wrapper">
+  <div #mapContainer class="map-canvas" role="application" aria-label="Live flight map"></div>
+
+  <div class="map-legend" aria-label="Status legend">
+    <div class="map-legend__item" *ngFor="let item of legend">
+      <span class="map-legend__dot" [style.background]="item.color"></span>
+      {{ item.label }}
+    </div>
+  </div>
+
+  <button type="button" class="map-recenter" (click)="recenter()" aria-label="Reset map view">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" />
+      <path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+    </svg>
+    Reset view
+  </button>
+</div>

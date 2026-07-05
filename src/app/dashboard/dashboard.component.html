@@ -1,0 +1,37 @@
+<div class="shell">
+  <header class="topbar">
+    <div class="topbar__brand">
+      <span class="topbar__mark">AO</span>
+      <div>
+        <h1>AeroOps</h1>
+        <span class="topbar__subtitle">Flight Tracking &amp; Operations</span>
+      </div>
+    </div>
+
+    <app-flight-filters class="topbar__filters"></app-flight-filters>
+
+    <div class="topbar__clock" aria-live="off">
+      <span class="topbar__clock-label">UTC</span>
+      <span class="topbar__clock-value">{{ now | date: 'HH:mm' }}</span>
+    </div>
+  </header>
+
+  <main class="shell__body">
+    <app-kpi-cards class="shell__kpis"></app-kpi-cards>
+
+    <div class="shell__grid">
+      <section class="shell__map" aria-label="Flight map">
+        <app-flight-map></app-flight-map>
+      </section>
+
+      <aside class="shell__sidebar" aria-label="Flight list and details">
+        <div class="shell__list">
+          <app-flight-list></app-flight-list>
+        </div>
+        <div class="shell__details">
+          <app-flight-details></app-flight-details>
+        </div>
+      </aside>
+    </div>
+  </main>
+</div>

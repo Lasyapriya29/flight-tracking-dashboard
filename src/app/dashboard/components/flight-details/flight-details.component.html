@@ -1,0 +1,69 @@
+<section class="details" aria-label="Flight details" *ngIf="selectedFlight$ | async as flight; else emptyState">
+  <header class="details__header">
+    <div>
+      <span class="details__flightno">{{ flight.flightNumber }}</span>
+      <span class="details__callsign">{{ flight.callsign }}</span>
+    </div>
+    <div class="details__header-right">
+      <span class="status-chip" [ngClass]="statusMeta(flight.status).className" [class.status-chip--active]="flight.status === 'Active'">
+        <span class="status-chip__dot"></span>{{ statusMeta(flight.status).label }}
+      </span>
+      <button type="button" class="details__close" (click)="close()" aria-label="Close flight details">&times;</button>
+    </div>
+  </header>
+
+  <div class="details__route">
+    <div class="details__airport">
+      <span class="details__code">{{ flight.origin.code }}</span>
+      <span class="details__city">{{ flight.origin.city }}</span>
+    </div>
+    <div class="details__route-line" aria-hidden="true">
+      <span class="details__plane">&#9992;</span>
+    </div>
+    <div class="details__airport details__airport--right">
+      <span class="details__code">{{ flight.destination.code }}</span>
+      <span class="details__city">{{ flight.destination.city }}</span>
+    </div>
+  </div>
+
+  <dl class="details__grid">
+    <div class="details__item">
+      <dt>Aircraft Type</dt>
+      <dd>{{ flight.aircraftType }}</dd>
+    </div>
+    <div class="details__item">
+      <dt>Registration</dt>
+      <dd>{{ flight.registration }}</dd>
+    </div>
+    <div class="details__item">
+      <dt>Est. Departure</dt>
+      <dd>{{ formatTime(flight.estimatedDeparture) }} <span class="details__date">{{ formatDate(flight.estimatedDeparture) }}</span></dd>
+    </div>
+    <div class="details__item">
+      <dt>Est. Arrival</dt>
+      <dd>{{ formatTime(flight.estimatedArrival) }} <span class="details__date">{{ formatDate(flight.estimatedArrival) }}</span></dd>
+    </div>
+    <div class="details__item">
+      <dt>Altitude</dt>
+      <dd>{{ flight.altitudeFt | number }} ft</dd>
+    </div>
+    <div class="details__item">
+      <dt>Ground Speed</dt>
+      <dd>{{ flight.speedKts }} kts</dd>
+    </div>
+    <div class="details__item" *ngIf="flight.gate">
+      <dt>Gate</dt>
+      <dd>{{ flight.gate }}</dd>
+    </div>
+    <div class="details__item" *ngIf="flight.delayMinutes">
+      <dt>Delay</dt>
+      <dd class="details__delay">+{{ flight.delayMinutes }} min</dd>
+    </div>
+  </dl>
+</section>
+
+<ng-template #emptyState>
+  <div class="details details--empty">
+    <p>Select a flight on the map or in the list to view its operational details.</p>
+  </div>
+</ng-template>
